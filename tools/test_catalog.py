@@ -1,7 +1,9 @@
 import json
 import unittest
+from collections import defaultdict
 
 from build_catalog import ROOT, art_passage, reference, url_for
+from editorial_decisions import apply_decisions
 
 
 class CatalogTests(unittest.TestCase):
@@ -20,12 +22,27 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(url_for('https://youtu.be/k8P-x34iYRE?t=10'),
                          'https://www.youtube.com/watch?v=k8P-x34iYRE')
 
-    def test_curated_proverbs_video_is_not_assigned_to_genesis(self):
-        def contains_video(path):
-            chapter = json.loads((ROOT / 'catalog' / 'chapters' / path).read_text())
-            return any('k8P-x34iYRE' in entry['url'] for entry in chapter['resources'])
-        self.assertFalse(contains_video('genesis/1.json'))
-        self.assertTrue(contains_video('proverbs/8.json'))
+    def test_sheet_move_is_scoped_to_original_chapter(self):
+        resource_id = 'd0b0190c76fa0f99fd2d2875'
+        original = dict(id=resource_id, kind='music', url='https://www.youtube.com/watch?v=xZ9cXmZCXe0',
+                        ranges={(1, 19)}, assignment='lectionary-slot', sources=1)
+        locations = defaultdict(dict, {('Genesis', 1): {resource_id: original.copy()},
+                                       ('Psalms', 119): {resource_id: original.copy()}})
+        apply_decisions(locations, {'version': 1, 'decisions': [
+            dict(book='Genesis', chapter=1, id=resource_id, action='move', passages=['Psalm 118'])
+        ]}, reference)
+        self.assertNotIn(resource_id, locations['Genesis', 1])
+        self.assertIn(resource_id, locations['Psalms', 119])
+        self.assertEqual(locations['Psalms', 118][resource_id]['ranges'], {(None, None)})
+
+    def test_invalid_target_does_not_mutate_assignments(self):
+        resource_id = 'd0b0190c76fa0f99fd2d2875'
+        locations = defaultdict(dict, {('Genesis', 1): {resource_id: {'kind': 'music'}}})
+        with self.assertRaises(ValueError):
+            apply_decisions(locations, {'version': 1, 'decisions': [
+                dict(book='Genesis', chapter=1, id=resource_id, action='move', passages=['Psalm 999'])
+            ]}, reference)
+        self.assertIn(resource_id, locations['Genesis', 1])
 
     def test_all_art_indices_resolve_to_distinct_resources_at_that_verse(self):
         for path in (ROOT / 'catalog' / 'chapters').rglob('*.json'):

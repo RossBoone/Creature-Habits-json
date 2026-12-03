@@ -12,6 +12,8 @@ from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from editorial_decisions import apply_decisions
+
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTS = {
@@ -299,9 +301,15 @@ def build():
                         verse = anchor[2] or 1
                         entry['displayVerse'] = min(verse, entry.get('displayVerse', verse))
 
+    sheet_file = ROOT / 'editorial' / 'sheet-decisions.json'
+    if sheet_file.exists():
+        apply_decisions(locations, json.loads(sheet_file.read_text()), reference)
+
     files = {}
     manifest = dict(version=1, books={})
     for (book, chapter), items in sorted(locations.items(), key=lambda pair: (BOOKS.index(pair[0][0]), pair[0][1])):
+        if not items:
+            continue
         chapter_path = f'chapters/{slug(book)}/{chapter}.json'
         manifest['books'].setdefault(slug(book), dict(name=book, chapters=[]))['chapters'].append(chapter)
         by_verse = defaultdict(list)
@@ -324,6 +332,7 @@ def build():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='verify committed generated files')
+    parser.add_argument('--prune', action='store_true', help='remove obsolete generated chapter files')
     parser.add_argument('--refresh-commentary-index', action='store_true', help='refresh English URLs from the publisher before building')
     parser.add_argument('--refresh-bibleproject', action='store_true', help='fetch titles for BibleProject-column YouTube URLs missing from the snapshot')
     args = parser.parse_args()
@@ -345,6 +354,8 @@ def main():
     files = build()
     existing = {path.relative_to(directory).as_posix() for path in directory.rglob('*.json')}
     stale = existing - files.keys()
+    if stale and (args.check or not args.prune or any(not re.fullmatch(r'chapters/[a-z0-9-]+/\d+\.json', p) for p in stale)):
+        raise SystemExit(f'Generated files are stale; review and remove before publishing: {sorted(stale)}')
     changed = []
     for filename, value in files.items():
         output = json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
@@ -355,8 +366,8 @@ def main():
         if not args.check:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(output)
-    if stale:
-        raise SystemExit(f'Generated files are stale; review and remove before publishing: {sorted(stale)}')
+    for filename in stale:
+        (directory / filename).unlink()
     if args.check and changed:
         raise SystemExit(f'{len(changed)} generated files differ; run tools/build_catalog.py')
     print(f'{len(files)-3} chapter files; {len(changed)} generated files changed')

@@ -20,3 +20,12 @@ The dated JSON exports are still the input from Google Sheets. The generated `ca
 The normal build runs offline from tracked data. Use `--refresh-bibleproject` when a new video needs a title and `--refresh-commentary-index` to update the English Enduring Word chapter URL snapshot. Images hosted on Wix often expose an opaque URL instead of the original filename. Export the original filename/reference or supply an override for a verified placement. The builder can recognize a verse range in a visible filename such as `John 3,16-21.jpg`.
 
 This catalog can be adopted independently of the existing Sheet publishing script. The live Viewer and Radial Resource Map must be connected to these chapter files before they use the new assignments.
+
+## Google Sheet editorial sync
+
+The [bound Apps Script](integrations/SheetCatalog.gs) replaces `editorial/sheet-decisions.json` on `chapter-resource-catalog` when approved decision cells change. It sends the original chapter, resource ID, decision, and Scripture references. Private editor notes and the rest of the spreadsheet stay in Sheets. The GitHub workflow validates the decisions and rebuilds chapter JSON on that same branch. Invalid or stale assignments stop the build before generated changes are committed.
+
+1. In the native BibleNest Resource Editor Sheet, open **Extensions → Apps Script** and add `integrations/SheetCatalog.gs` as the bound script.
+2. In GitHub, create a fine-grained token restricted to `RossBoone/Creature-Habits-json` with **Contents: Read and write**. Set it as the `GITHUB_CATALOG_TOKEN` script property. Give edit access to the bound script only to people allowed to use that token. Do not store the token in the sheet cells or the repo.
+3. Run `installCatalogEditTrigger` from the editor once and authorize it. Reload the Sheet to use the **BibleNest Catalog** menu. Enter the target Scripture reference before selecting **Move**, **Add passage**, or **Set art verse**. Clear a decision to undo it on the next sync.
+4. For a first check, enter `Psalm 118` in **Correct passages** on the flagged Genesis 1 music row, then select **Move**. Check the GitHub Actions run and both chapter files on the catalog branch. The live site is a separate rollout.
