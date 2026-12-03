@@ -13,6 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from editorial_decisions import apply_decisions
+from sheet_catalog import load_sheet_locations
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -303,7 +304,11 @@ def build():
 
     sheet_file = ROOT / 'editorial' / 'sheet-decisions.json'
     if sheet_file.exists():
-        apply_decisions(locations, json.loads(sheet_file.read_text()), reference)
+        published = json.loads(sheet_file.read_text())
+        if published.get('version') == 2:
+            locations = load_sheet_locations(published, COUNTS, locations)
+        else:
+            apply_decisions(locations, published, reference)
 
     files = {}
     manifest = dict(version=1, books={})

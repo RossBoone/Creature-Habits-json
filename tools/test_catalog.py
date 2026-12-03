@@ -4,6 +4,7 @@ from collections import defaultdict
 
 from build_catalog import ROOT, art_passage, reference, url_for
 from editorial_decisions import apply_decisions
+from sheet_catalog import load_sheet_locations
 
 
 class CatalogTests(unittest.TestCase):
@@ -43,6 +44,19 @@ class CatalogTests(unittest.TestCase):
                 dict(book='Genesis', chapter=1, id=resource_id, action='move', passages=['Psalm 999'])
             ]}, reference)
         self.assertIn(resource_id, locations['Genesis', 1])
+
+    def test_sheet_snapshot_replaces_original_placements_without_a_move_record(self):
+        resource_id = 'a6455ffcc80465a8071f5a38'
+        original = {('Exodus', 25): {resource_id: {'sources': 1}}}
+        payload = {'version': 2, 'resources': [
+            [resource_id, 'music', 'https://www.youtube.com/watch?v=ani4M9sPebs'],
+        ], 'chapters': [['Psalms', 20, [[resource_id, [[None, None]], None, 'curated', '']]]]}
+        placements = load_sheet_locations(payload, {'Exodus': 40, 'Psalms': 150}, original)
+        self.assertNotIn(('Exodus', 25), placements)
+        self.assertEqual(placements['Psalms', 20][resource_id]['ranges'], {(None, None)})
+        payload['chapters'][0][2].append(payload['chapters'][0][2][0])
+        with self.assertRaises(ValueError):
+            load_sheet_locations(payload, {'Psalms': 150}, original)
 
     def test_all_art_indices_resolve_to_distinct_resources_at_that_verse(self):
         for path in (ROOT / 'catalog' / 'chapters').rglob('*.json'):

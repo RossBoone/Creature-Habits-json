@@ -1,6 +1,6 @@
 # Creature Habits resources
 
-The dated JSON exports are still the input from Google Sheets. The generated `catalog/` gives BibleNest a passage-based view of that same data. Existing export filenames and formats are preserved.
+The published BibleNest Resource Editor snapshot controls chapter placements. The dated exports still feed book overviews, Explore More, and the review report. Existing export filenames and formats are preserved.
 
 ## Read the catalog
 
@@ -23,9 +23,8 @@ This catalog can be adopted independently of the existing Sheet publishing scrip
 
 ## Google Sheet editorial sync
 
-The [bound Apps Script](integrations/SheetCatalog.gs) replaces `editorial/sheet-decisions.json` on `chapter-resource-catalog` when approved decision cells change. It sends the original chapter, resource ID, decision, and Scripture references. Private editor notes and the rest of the spreadsheet stay in Sheets. The GitHub workflow validates the decisions and rebuilds chapter JSON on that same branch. Invalid or stale assignments stop the build before generated changes are committed.
+Enter a destination in **Correct passages**, select **Move**, then choose **BibleNest Catalog → Publish decisions now**. The bound script validates the edits, moves and sorts the rows, merges repeated resources at the same chapter, and clears applied decisions. Multiple target chapters get one row each. Editor notes stay in the Sheet. To reverse an applied move, stage and publish a new Move back to the prior chapter.
 
-1. In the native BibleNest Resource Editor Sheet, open **Extensions → Apps Script** and add `integrations/SheetCatalog.gs` as the bound script.
-2. In GitHub, create a fine-grained token restricted to `RossBoone/Creature-Habits-json` with **Contents: Read and write**. Set it as the `GITHUB_CATALOG_TOKEN` script property. Give edit access to the bound script only to people allowed to use that token. Do not store the token in the sheet cells or the repo.
-3. Run `installCatalogEditTrigger` from the editor once and authorize it. Reload the Sheet to use the **BibleNest Catalog** menu. Enter the target Scripture reference before selecting **Move**, **Add passage**, or **Set art verse**. Clear a decision to undo it on the next sync.
-4. For a first check, enter `Psalm 118` in **Correct passages** on the flagged Genesis 1 music row, then select **Move**. Check the GitHub Actions run and both chapter files on the catalog branch. The live site is a separate rollout.
+Publish sends the complete Chapter Resources snapshot to `editorial/sheet-decisions.json` on `chapter-resource-catalog`. This established filename preserves the existing Actions trigger. Version 2 contains chapter placements, and the builder uses them directly. Version 1 remains readable for older checkouts. The hidden legacy mapping is no longer used for publishing. GitHub Actions validates the snapshot and rebuilds chapter JSON on the same branch.
+
+For a new bound project, add [SheetCatalog.gs](integrations/SheetCatalog.gs) and [SheetSnapshot.gs](integrations/SheetSnapshot.gs), then enable the Google Sheets API under **Services**. Set a fine-grained GitHub token with **Contents: Read and write** for this repository as the `GITHUB_CATALOG_TOKEN` script property. Existing edit triggers are inert. If GitHub declines a write after Sheets has applied the decisions, choose **Publish decisions now** again to submit the current Sheet.
