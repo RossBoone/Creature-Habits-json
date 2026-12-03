@@ -1,0 +1,28 @@
+{
+  "bibleProject": {
+    "https://www.youtube.com/watch?v=k8P-x34iYRE": {
+      "title": "Proverbs 8",
+      "passages": ["Proverbs 8"]
+    },
+    "https://www.youtube.com/watch?v=afVN-7vY0KA": {
+      "title": "Is Genesis 1 Really About How the World Was Made?",
+      "passages": ["Genesis 1"]
+    },
+    "https://www.youtube.com/watch?v=oiVAbkINtRU": {
+      "title": "The Apostle Paul: Acts 8-12",
+      "passages": ["Acts 8-12"]
+    },
+    "https://www.youtube.com/watch?v=j9phNEaPrv8": {
+      "title": "Book of Psalms Summary: A Complete Animated Overview",
+      "topic": "Psalms book overview",
+      "books": ["Psalms"]
+    }
+  },
+  "sketchnote": {
+    "https://i0.wp.com/sketchysermons.com/wp-content/uploads/2019/12/IMG_0105-scaled.png?w=2560&ssl=1": {
+      "exclude": true
+    }
+  },
+  "aiArt": {},
+  "location": {}
+}
