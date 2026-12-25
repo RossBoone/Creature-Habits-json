@@ -1,0 +1,122 @@
+[
+  {
+    "id": "troas",
+    "name": "Roman baths at Alexandria Troas",
+    "lat": 39.752,
+    "lon": 26.16,
+    "reference": "Acts 16:8, 11",
+    "description": "Paul sailed from this Aegean port. The surviving Roman baths show the scale of the city in the centuries after his visit.",
+    "historyUrl": "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=CAL01",
+    "photo": {
+      "alt": "Standing stone walls of the Roman baths at Alexandria Troas",
+      "author": "Horacio36",
+      "file": "Troas_Therme_2.JPG",
+      "license": "3.0"
+    }
+  },
+  {
+    "id": "samothrace",
+    "name": "Sanctuary of the Great Gods",
+    "lat": 40.50019,
+    "lon": 25.53019,
+    "reference": "Acts 16:11",
+    "description": "Paul’s ship stopped at Samothrace. The island’s sanctuary was a major center of ancient Greek worship, and the Winged Victory statue was found there.",
+    "historyUrl": "https://allofgreeceone.culture.gov.gr/en/venues/archaeological-museum-of-samothrace/",
+    "photo": {
+      "alt": "Ruins of the Sanctuary of the Great Gods on Samothrace",
+      "author": "Ggia",
+      "file": "20020800_Sanctuary_of_the_Great_Gods_Palaiopolis_Samothrace_island_Thrace_Greece.jpg",
+      "license": "3.0"
+    }
+  },
+  {
+    "id": "kavala",
+    "name": "Kamares aqueduct, Kavala",
+    "lat": 40.93714,
+    "lon": 24.41545,
+    "reference": "Acts 16:11",
+    "description": "Present-day Kavala stands where Paul landed at Neapolis. The arches visible today were extensively rebuilt in Ottoman times, long after his visit.",
+    "historyUrl": "https://culturalegnatia.culture.gov.gr/en/route-stops/kavala/",
+    "photo": {
+      "alt": "Stone arches of the Kamares aqueduct in modern Kavala",
+      "author": "Andreas Kontokanis",
+      "file": "Καμάρες.jpg",
+      "license": "2.0"
+    }
+  },
+  {
+    "id": "philippi",
+    "name": "Ancient theatre of Philippi",
+    "lat": 41.01298,
+    "lon": 24.28652,
+    "reference": "Acts 16:12–40",
+    "description": "The theatre is part of the city Paul visited. Nearby ruins include the Roman forum and basilicas built centuries later.",
+    "historyUrl": "https://whc.unesco.org/en/list/1517/",
+    "photo": {
+      "alt": "Stone seating and stage of the ancient theatre at Philippi",
+      "author": "MrPanyGoff",
+      "file": "Ancient_theatre_-_Philippi.jpg",
+      "license": "3.0"
+    }
+  },
+  {
+    "id": "ephesus",
+    "name": "Library of Celsus, Ephesus",
+    "lat": 37.93902,
+    "lon": 27.34121,
+    "reference": "Acts 19",
+    "description": "Paul taught in Ephesus, where a crowd later gathered in the theatre. The library pictured here was built after his visit.",
+    "historyUrl": "https://whc.unesco.org/en/list/1018/",
+    "photo": {
+      "alt": "The columned façade of the Library of Celsus",
+      "author": "Bernard Gagnon",
+      "file": "Ephesus_-_Celsus_Library.jpg",
+      "license": "3.0"
+    }
+  },
+  {
+    "id": "caesarea",
+    "name": "Roman theatre of Caesarea",
+    "lat": 32.4951,
+    "lon": 34.8911,
+    "reference": "Acts 23–27",
+    "description": "Paul was held in Caesarea and sailed from its harbor under Roman guard. The theatre is one of the surviving monuments of the port city.",
+    "historyUrl": "https://en.parks.org.il/reserve-park/caesarea-national-park/",
+    "photo": {
+      "alt": "Stone seating of the Roman theatre at Caesarea",
+      "author": "pboyd04",
+      "file": "Caesarea_Theatre.jpg",
+      "license": "2.0"
+    }
+  },
+  {
+    "id": "capernaum",
+    "name": "Synagogue ruins at Capernaum",
+    "lat": 32.88065,
+    "lon": 35.57529,
+    "reference": "Mark 1:21–28",
+    "description": "Mark describes Jesus teaching in a synagogue in Capernaum. The pale stone synagogue ruins you can see today are from a later building.",
+    "historyUrl": "https://commons.wikimedia.org/wiki/File:Synagogue_Capernaum_200704.JPG",
+    "photo": {
+      "alt": "Pale stone columns and walls of the synagogue ruins",
+      "author": "gugganij",
+      "file": "Synagogue_Capernaum_200704.JPG",
+      "license": "2.5"
+    }
+  },
+  {
+    "id": "rome",
+    "name": "Colosseum, Rome",
+    "lat": 41.89021,
+    "lon": 12.49223,
+    "reference": "Acts 28:16, 30–31",
+    "description": "Acts ends with Paul in Rome. The Colosseum opened in AD 80, after the events described in Acts.",
+    "historyUrl": "https://parcocolosseo.it/en/area/the-colosseum/",
+    "photo": {
+      "alt": "Exterior arches of the Colosseum in Rome",
+      "author": "maiterozas",
+      "file": "Colosseum_romanum.jpg",
+      "license": "CC0"
+    }
+  }
+]

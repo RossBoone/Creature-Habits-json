@@ -1,0 +1,432 @@
+[
+  {
+    "id": "acts-16",
+    "name": "Derbe to Philippi",
+    "reference": "Acts 16:1–12",
+    "segments": [
+      [
+        "derbe",
+        "lystra"
+      ],
+      [
+        "lystra",
+        "troas"
+      ],
+      [
+        "troas",
+        "samothrace",
+        "neapolis"
+      ],
+      [
+        "neapolis",
+        "philippi"
+      ]
+    ],
+    "landmarks": [
+      "troas",
+      "samothrace",
+      "kavala",
+      "philippi"
+    ],
+    "passages": [
+      [
+        "Acts",
+        16,
+        1,
+        12
+      ]
+    ]
+  },
+  {
+    "id": "first",
+    "name": "Paul’s first journey",
+    "reference": "Acts 13–14",
+    "segments": [
+      [
+        "antioch-1",
+        "seleucia",
+        "salamis",
+        "paphos",
+        "perga"
+      ],
+      [
+        "perga",
+        "antioch-2",
+        "iconium",
+        "lystra",
+        "derbe"
+      ],
+      [
+        "perga",
+        "attalia",
+        "seleucia",
+        "antioch-1"
+      ]
+    ],
+    "note": "Paul and Barnabas retraced their inland route before sailing home.",
+    "passages": [
+      [
+        "Acts",
+        13,
+        4,
+        14
+      ],
+      [
+        "Acts",
+        14,
+        1,
+        28
+      ]
+    ]
+  },
+  {
+    "id": "rome",
+    "name": "Paul’s voyage to Rome",
+    "reference": "Acts 27–28",
+    "points": {
+      "malta": [
+        35.92,
+        14.4
+      ]
+    },
+    "segments": [
+      [
+        "caesarea",
+        "sidon",
+        "myra",
+        "fair-havens",
+        "malta"
+      ],
+      [
+        "malta",
+        "syracuse",
+        "rhegium",
+        "puteoli",
+        "rome"
+      ]
+    ],
+    "landmarks": [
+      "caesarea",
+      "rome"
+    ],
+    "note": "Malta marks the island where Paul was shipwrecked. The exact site is uncertain.",
+    "passages": [
+      [
+        "Acts",
+        27,
+        1,
+        44
+      ],
+      [
+        "Acts",
+        28,
+        1,
+        16
+      ]
+    ],
+    "pointNames": {
+      "malta": "Malta"
+    }
+  },
+  {
+    "id": "exodus",
+    "name": "The Israelites leave Egypt",
+    "reference": "Exodus 12–19 · Numbers 33",
+    "passages": [
+      [
+        "Exodus",
+        12,
+        37,
+        42
+      ],
+      [
+        "Exodus",
+        13,
+        17,
+        22
+      ],
+      [
+        "Exodus",
+        14,
+        1,
+        31
+      ],
+      [
+        "Exodus",
+        15,
+        22,
+        27
+      ],
+      [
+        "Exodus",
+        16,
+        1,
+        3
+      ],
+      [
+        "Exodus",
+        17,
+        1,
+        7
+      ],
+      [
+        "Exodus",
+        19,
+        1,
+        3
+      ],
+      [
+        "Numbers",
+        33,
+        1,
+        49
+      ]
+    ],
+    "points": {
+      "rameses": [
+        30.8,
+        31.83
+      ],
+      "succoth": [
+        30.56,
+        32.07
+      ],
+      "north-sinai": [
+        30.15,
+        32.7
+      ],
+      "sinai": [
+        28.53972,
+        33.97333
+      ]
+    },
+    "pointNames": {
+      "rameses": "Rameses (Qantir)",
+      "succoth": "Succoth area (proposed)",
+      "sinai": "Mount Sinai (traditional site)"
+    },
+    "segments": [
+      [
+        "rameses",
+        "succoth",
+        "north-sinai",
+        "sinai"
+      ],
+      [
+        "sinai",
+        "kadesh-barnea",
+        "moab-2"
+      ]
+    ],
+    "note": "One traditional Sinai placement, with later wilderness stops from Numbers 33. The location of the sea crossing and the wilderness route are debated."
+  },
+  {
+    "id": "jesus-galilee",
+    "name": "Jesus from Nazareth to Capernaum",
+    "reference": "Matthew 4:12–17 · Luke 4:16–31",
+    "passages": [
+      [
+        "Matthew",
+        4,
+        12,
+        17
+      ],
+      [
+        "Luke",
+        4,
+        16,
+        31
+      ]
+    ],
+    "segments": [
+      [
+        "nazareth",
+        "capernaum"
+      ]
+    ],
+    "landmarks": [
+      "capernaum"
+    ],
+    "note": "Matthew describes Jesus leaving Nazareth and settling at Capernaum on the Sea of Galilee."
+  },
+  {
+    "id": "jesus-jerusalem",
+    "name": "Jesus approaches Jerusalem",
+    "reference": "Luke 18:35–19:44 · Mark 10:46–11:11",
+    "passages": [
+      [
+        "Luke",
+        18,
+        31,
+        43
+      ],
+      [
+        "Luke",
+        19,
+        1,
+        44
+      ],
+      [
+        "Mark",
+        10,
+        46,
+        52
+      ],
+      [
+        "Mark",
+        11,
+        1,
+        11
+      ],
+      [
+        "Matthew",
+        20,
+        29,
+        34
+      ],
+      [
+        "Matthew",
+        21,
+        1,
+        11
+      ]
+    ],
+    "segments": [
+      [
+        "jericho-2",
+        "bethphage",
+        "mount-of-olives",
+        "jerusalem"
+      ]
+    ],
+    "note": "This shows the final approach from Jericho through the Mount of Olives area, with the exact roads left open."
+  },
+  {
+    "id": "peter-coast",
+    "name": "Peter from Lydda to Caesarea",
+    "reference": "Acts 9:32–11:2",
+    "passages": [
+      [
+        "Acts",
+        9,
+        32,
+        43
+      ],
+      [
+        "Acts",
+        10,
+        1,
+        48
+      ],
+      [
+        "Acts",
+        11,
+        1,
+        2
+      ]
+    ],
+    "segments": [
+      [
+        "lod",
+        "joppa",
+        "caesarea",
+        "jerusalem"
+      ]
+    ],
+    "landmarks": [
+      "caesarea"
+    ],
+    "note": "Peter traveled from Lydda to Joppa and Caesarea, then went up to Jerusalem."
+  },
+  {
+    "id": "paul-third",
+    "name": "Paul’s third journey",
+    "reference": "Acts 18:23–21:17",
+    "passages": [
+      [
+        "Acts",
+        18,
+        23,
+        28
+      ],
+      [
+        "Acts",
+        19,
+        1,
+        41
+      ],
+      [
+        "Acts",
+        20,
+        1,
+        38
+      ],
+      [
+        "Acts",
+        21,
+        1,
+        17
+      ]
+    ],
+    "points": {
+      "chios": [
+        38.37,
+        26.17
+      ],
+      "samos": [
+        37.72,
+        27.0
+      ],
+      "kos": [
+        36.89,
+        27.29
+      ],
+      "rhodes": [
+        36.43,
+        28.22
+      ]
+    },
+    "pointNames": {
+      "chios": "Chios (offshore)",
+      "samos": "Samos",
+      "kos": "Kos",
+      "rhodes": "Rhodes"
+    },
+    "segments": [
+      [
+        "antioch-1",
+        "ephesus"
+      ],
+      [
+        "ephesus",
+        "philippi",
+        "troas"
+      ],
+      [
+        "troas",
+        "assos",
+        "mitylene",
+        "chios",
+        "samos",
+        "miletus",
+        "kos",
+        "rhodes",
+        "patara"
+      ],
+      [
+        "patara",
+        "tyre",
+        "ptolemais",
+        "caesarea",
+        "jerusalem"
+      ]
+    ],
+    "landmarks": [
+      "ephesus",
+      "philippi",
+      "troas",
+      "caesarea"
+    ],
+    "note": "Selected stops from Acts. The text describes travel through Galatia and Phrygia without specifying a road."
+  }
+]
